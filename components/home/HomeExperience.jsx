@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "@/app/home.module.css";
 import { companyEmail, homeBenefits } from "@/lib/site-content";
 import dynamic from "next/dynamic";
@@ -55,6 +55,74 @@ function HeroSection() {
           <p className={styles.heroProofLine} style={{ marginTop: "1rem", color: "var(--text-muted, #94a3b8)", fontSize: "0.9375rem" }}>
             Running now on a residential project in Hyderabad.
           </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── Product video ──────────────────────────────────── */
+function ProductVideoSection() {
+  const videoRef = useRef(null);
+  const [started, setStarted] = useState(false);
+
+  const play = () => {
+    setStarted(true);
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = false;
+    const p = v.play();
+    if (p && typeof p.catch === "function") p.catch(() => {});
+  };
+
+  return (
+    <section id="watch" className={styles.videoSection}>
+      <div className="containerWide">
+        <div className={styles.sectionHead}>
+          <div>
+            <div className="sectionLabel">SEE IT IN ACTION</div>
+            <h2 className={`sectionTitle ${styles.sectionH2}`}>
+              Build with proof. Watch how it works.
+            </h2>
+          </div>
+          <p className={styles.sectionLede}>
+            From the contractor on site to the owner&apos;s desk, in under three minutes.
+          </p>
+        </div>
+
+        <div className={styles.videoFrame}>
+          <video
+            ref={videoRef}
+            className={styles.videoEl}
+            poster="/media/video/buildunix-overview-poster.jpg"
+            preload="none"
+            controls={started}
+            playsInline
+            onEnded={() => setStarted(false)}
+          >
+            {/* Lighter 480p file for phones, 720p everywhere else. Both are
+                encoded with a keyframe every 2s and faststart for smooth
+                streaming and seeking. */}
+            <source
+              src="/media/video/buildunix-overview-480p.mp4"
+              type="video/mp4"
+              media="(max-width: 767px)"
+            />
+            <source src="/media/video/buildunix-overview.mp4" type="video/mp4" />
+          </video>
+          {!started && (
+            <button
+              type="button"
+              className={styles.videoPlay}
+              onClick={play}
+              aria-label="Play the BuildUNIX overview video"
+            >
+              <span className={styles.videoPlayIcon} aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+              </span>
+              <span className={styles.videoPlayLabel}>Watch the 3-minute overview</span>
+            </button>
+          )}
         </div>
       </div>
     </section>
@@ -315,7 +383,7 @@ export default function HomeExperience() {
     gsap.registerPlugin(ScrollTrigger);
 
     // Fade in sections on scroll
-    const sections = document.querySelectorAll(`section[id='why'], section[id='contact'], .${styles.differSection}`);
+    const sections = document.querySelectorAll(`section[id='watch'], section[id='why'], section[id='contact'], .${styles.differSection}`);
     sections.forEach(sec => {
       gsap.fromTo(sec, 
         { opacity: 0, y: 40 },
@@ -372,6 +440,7 @@ export default function HomeExperience() {
   return (
     <>
       <HeroSection />
+      <ProductVideoSection />
       <BenefitsSection />
       <BeforeAfterSection />
       <ContactSection />

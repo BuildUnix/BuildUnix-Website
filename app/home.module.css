@@ -911,3 +911,92 @@
   box-shadow: 0 10px 24px -12px var(--accent);
 }
 
+
+
+/* ── Product video ──────────────────────────────────── */
+.videoSection {
+  padding: 80px 0;
+  border-top: 1px solid var(--border);
+  position: relative;
+}
+
+.videoFrame {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.28);
+}
+
+.videoEl {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  background: #000;
+}
+
+.videoPlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border: 0;
+  cursor: pointer;
+  color: #fff;
+  /* Darker in the middle, where the icon and label sit, so they stay readable over busy poster frames. */
+  background:
+    radial-gradient(ellipse 55% 60% at 50% 50%, rgba(20, 12, 6, 0.42), rgba(20, 12, 6, 0) 70%),
+    linear-gradient(180deg, rgba(20, 12, 6, 0.12), rgba(20, 12, 6, 0.40));
+  transition: opacity 0.3s ease;
+}
+.videoPlay:hover {
+  background:
+    radial-gradient(ellipse 55% 60% at 50% 50%, rgba(20, 12, 6, 0.34), rgba(20, 12, 6, 0) 70%),
+    linear-gradient(180deg, rgba(20, 12, 6, 0.06), rgba(20, 12, 6, 0.32));
+}
+.videoPlay:focus-visible { outline: 3px solid var(--accent-light); outline-offset: -6px; }
+
+.videoPlayIcon {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding-left: 4px;
+  background: var(--accent);
+  box-shadow: 0 0 0 10px rgba(232, 105, 10, 0.25), 0 16px 40px rgba(232, 105, 10, 0.45);
+  transition: transform 0.3s cubic-bezier(.2,.8,.2,1);
+}
+.videoPlay:hover .videoPlayIcon { transform: scale(1.08); }
+
+.videoPlayLabel {
+  /* Solid pill behind the text so it is readable on any poster frame, in light or dark theme. */
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(20, 12, 6, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 767px) {
+  .videoSection { padding: 56px 0; }
+  .videoFrame { border-radius: 14px; }
+  .videoPlay { gap: 12px; }
+  .videoPlayIcon { width: 64px; height: 64px; }
+  .videoPlayLabel { font-size: 14px; padding: 8px 14px; }
+}
